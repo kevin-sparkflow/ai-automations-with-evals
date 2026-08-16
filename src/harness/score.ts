@@ -23,7 +23,16 @@ export interface CaseScore {
 }
 
 /** Normalizes a date-like value to `YYYY-MM-DD`, falling back to the trimmed
- * original when it can't be parsed. */
+ * original when it can't be parsed.
+ *
+ * Non-ISO formats (e.g. "March 14, 2026") are parsed by `Date` in the
+ * *local* time zone, per spec. Reading the result back out through
+ * `toISOString()` re-interprets it in UTC, which silently shifts the date
+ * by a day for any non-UTC positive offset (e.g. Asia/Tokyo). To stay
+ * timezone-safe, the calendar date is instead read back using local
+ * getters (consistent with how it was parsed) and re-anchored to UTC
+ * midnight before formatting, so the result never depends on the host's
+ * time zone. */
 export function normalizeDate(value: unknown): string {
 	if (typeof value !== "string") {
 		return String(value);
@@ -34,7 +43,10 @@ export function normalizeDate(value: unknown): string {
 	}
 	const parsed = new Date(trimmed);
 	if (!Number.isNaN(parsed.getTime())) {
-		return parsed.toISOString().slice(0, 10);
+		const utcMidnight = new Date(
+			Date.UTC(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()),
+		);
+		return utcMidnight.toISOString().slice(0, 10);
 	}
 	return trimmed;
 }

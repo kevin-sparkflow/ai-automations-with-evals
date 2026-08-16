@@ -24,6 +24,32 @@ describe("normalizeDate", () => {
 	it("returns the trimmed original when the value can't be parsed as a date", () => {
 		expect(normalizeDate("not a date")).toBe("not a date");
 	});
+
+	it("parses a non-ISO date the same way regardless of the host time zone", () => {
+		// Regression test: non-ISO formats like "March 14, 2026" are parsed by
+		// `Date` in the *local* time zone. Reading the result back out via
+		// `toISOString()` (UTC) used to shift the date back a day for any
+		// positive UTC offset — e.g. Asia/Tokyo (UTC+9) turned "March 14"
+		// into "2026-03-13". Exercise a positive-offset zone directly so this
+		// can't silently regress on a UTC-based CI runner.
+		const originalTz = process.env.TZ;
+		try {
+			process.env.TZ = "Asia/Tokyo";
+			expect(normalizeDate("March 14, 2026")).toBe("2026-03-14");
+
+			process.env.TZ = "Pacific/Kiritimati"; // UTC+14, the most extreme positive offset
+			expect(normalizeDate("March 14, 2026")).toBe("2026-03-14");
+
+			process.env.TZ = "Etc/GMT+12"; // UTC-12, a negative offset, for symmetry
+			expect(normalizeDate("March 14, 2026")).toBe("2026-03-14");
+		} finally {
+			if (originalTz === undefined) {
+				delete process.env.TZ;
+			} else {
+				process.env.TZ = originalTz;
+			}
+		}
+	});
 });
 
 describe("normalizeNumber", () => {
