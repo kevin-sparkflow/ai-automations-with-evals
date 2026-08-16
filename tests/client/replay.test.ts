@@ -61,6 +61,33 @@ describe("ReplayClient", () => {
 		);
 	});
 
+	it("throws a loud, actionable error naming the path and cache key on corrupt fixture JSON", async () => {
+		await mkdir(path.join(fixturesRoot, "summarize"), { recursive: true });
+		const corruptFixturePath = path.join(
+			fixturesRoot,
+			"summarize",
+			"corrupt-case.json",
+		);
+		await writeFile(corruptFixturePath, "{ not valid json", "utf8");
+
+		const client = new ReplayClient(fixturesRoot);
+
+		await expect(
+			client.complete({
+				system: "sys",
+				user: "usr",
+				schemaName: "Summary",
+				schema: {},
+				cacheKey: "summarize/corrupt-case",
+			}),
+		).rejects.toThrow(
+			new RegExp(
+				`Corrupt fixture for "summarize/corrupt-case".*${corruptFixturePath.replace(/[\\/]/g, "[\\\\/]")}`,
+				"s",
+			),
+		);
+	});
+
 	it("rejects cache keys outside the allowed pattern before touching the filesystem", async () => {
 		const client = new ReplayClient(fixturesRoot);
 

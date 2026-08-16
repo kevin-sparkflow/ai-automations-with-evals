@@ -22,7 +22,15 @@ export const LeadIntakeSchema = z.strictObject({
 
 export type LeadIntake = z.infer<typeof LeadIntakeSchema>;
 
-export const leadIntakeJsonSchema = z.toJSONSchema(LeadIntakeSchema) as Record<
-	string,
-	unknown
->;
+const {
+	$schema: _leadIntakeSchemaDialect,
+	...leadIntakeJsonSchemaWithoutDialect
+} = z.toJSONSchema(LeadIntakeSchema) as Record<string, unknown>;
+
+/**
+ * `z.toJSONSchema` prepends a `$schema` dialect key
+ * (`https://json-schema.org/draft/2020-12/schema`). Anthropic's documented
+ * supported-keyword set for structured outputs doesn't include `$schema`, so
+ * it's stripped here before this schema is sent to the API.
+ */
+export const leadIntakeJsonSchema = leadIntakeJsonSchemaWithoutDialect;

@@ -115,7 +115,7 @@ That's the whole setup. `--replay` runs both automations against the fixtures ch
 |---|---|---|---|
 | `pnpm eval --replay` | `ReplayClient`, reads `fixtures/` | No | Harness self-check only |
 | `pnpm eval` | `AnthropicClient`, live API | Yes | Real model accuracy |
-| `pnpm eval --record` | `AnthropicClient`, live API, also writes fixtures | Yes | Real model accuracy, refreshes fixtures |
+| `pnpm eval --record` | `AnthropicClient`, live API, also writes fixtures | Yes | Real model accuracy, refreshes fixtures (overwrites the deliberate errors documented in `fixtures/README.md`) |
 
 Add `--automation invoice-extraction` or `--automation lead-intake` to any of these to run one automation instead of both. The model is `claude-haiku-4-5` by default, overridable with `EVAL_MODEL=<model-id>`.
 

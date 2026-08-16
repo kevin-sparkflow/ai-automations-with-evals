@@ -21,6 +21,16 @@ export const InvoiceExtractionSchema = z.strictObject({
 
 export type InvoiceExtraction = z.infer<typeof InvoiceExtractionSchema>;
 
-export const invoiceExtractionJsonSchema = z.toJSONSchema(
-	InvoiceExtractionSchema,
-) as Record<string, unknown>;
+const {
+	$schema: _invoiceExtractionSchemaDialect,
+	...invoiceExtractionJsonSchemaWithoutDialect
+} = z.toJSONSchema(InvoiceExtractionSchema) as Record<string, unknown>;
+
+/**
+ * `z.toJSONSchema` prepends a `$schema` dialect key
+ * (`https://json-schema.org/draft/2020-12/schema`). Anthropic's documented
+ * supported-keyword set for structured outputs doesn't include `$schema`, so
+ * it's stripped here before this schema is sent to the API.
+ */
+export const invoiceExtractionJsonSchema =
+	invoiceExtractionJsonSchemaWithoutDialect;

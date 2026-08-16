@@ -32,6 +32,8 @@ dataset case's `expected` label in `datasets/<automation>/cases.jsonl`:
 Regenerate with `npx tsx scripts/generate-fixtures.ts` from the repo root.
 Regenerating is destructive to any hand edits — re-apply the deliberate
 errors below (or edit the script's `DELIBERATE_ERRORS` table) if you do.
+`pnpm eval --record` is also destructive: it overwrites every fixture with
+real API recordings, erasing the five deliberate errors documented below.
 
 ## Deliberate errors
 

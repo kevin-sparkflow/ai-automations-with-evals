@@ -36,7 +36,15 @@ export class ReplayClient implements LlmClient {
 			);
 		}
 
-		const fixture = JSON.parse(raw) as Fixture;
+		let fixture: Fixture;
+		try {
+			fixture = JSON.parse(raw) as Fixture;
+		} catch (error) {
+			const reason = error instanceof Error ? error.message : String(error);
+			throw new Error(
+				`Corrupt fixture for "${cacheKey}" at "${fixturePath}": invalid JSON (${reason})`,
+			);
+		}
 		return { json: fixture.json, model: fixture.model };
 	}
 }

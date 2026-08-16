@@ -47,4 +47,9 @@ describe("leadIntakeJsonSchema", () => {
 
 		expect(raw).not.toMatch(/"minimum"|"maximum"|"minLength"|"maxLength"/);
 	});
+
+	it("does not include a $schema dialect key (unsupported by Anthropic structured outputs)", () => {
+		expect(leadIntakeJsonSchema.$schema).toBeUndefined();
+		expect(Object.hasOwn(leadIntakeJsonSchema, "$schema")).toBe(false);
+	});
 });

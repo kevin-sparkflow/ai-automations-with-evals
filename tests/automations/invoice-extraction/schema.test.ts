@@ -36,4 +36,9 @@ describe("invoiceExtractionJsonSchema", () => {
 
 		expect(raw).not.toMatch(/"minimum"|"maximum"|"minLength"|"maxLength"/);
 	});
+
+	it("does not include a $schema dialect key (unsupported by Anthropic structured outputs)", () => {
+		expect(invoiceExtractionJsonSchema.$schema).toBeUndefined();
+		expect(Object.hasOwn(invoiceExtractionJsonSchema, "$schema")).toBe(false);
+	});
 });
