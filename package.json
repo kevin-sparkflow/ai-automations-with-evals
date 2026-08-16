@@ -2,15 +2,13 @@
 	"name": "ai-automations-with-evals",
 	"version": "1.0.0",
 	"description": "AI automations that ship with their own eval suites.",
-	"main": "index.js",
-	"private": false,
+	"private": true,
 	"type": "module",
 	"scripts": {
 		"test": "vitest run",
 		"lint": "biome check .",
 		"eval": "tsx src/harness/run.ts"
 	},
-	"keywords": [],
 	"author": "Kevin Arian",
 	"license": "MIT",
 	"dependencies": {
