@@ -1,12 +1,10 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { resolveFixturePath } from "./cache-key.js";
 import type {
 	CompletionRequest,
 	CompletionResponse,
 	LlmClient,
 } from "./types.js";
-
-const CACHE_KEY_PATTERN = /^[a-z0-9_/-]+$/;
 
 interface Fixture {
 	model: string;
@@ -26,14 +24,7 @@ export class ReplayClient implements LlmClient {
 
 	async complete(req: CompletionRequest): Promise<CompletionResponse> {
 		const { cacheKey } = req;
-
-		if (!CACHE_KEY_PATTERN.test(cacheKey)) {
-			throw new Error(
-				`Invalid cacheKey "${cacheKey}": must match ${CACHE_KEY_PATTERN} (no "..", no path traversal)`,
-			);
-		}
-
-		const fixturePath = path.join(this.fixturesRoot, `${cacheKey}.json`);
+		const fixturePath = resolveFixturePath(this.fixturesRoot, cacheKey);
 
 		let raw: string;
 		try {
@@ -41,7 +32,7 @@ export class ReplayClient implements LlmClient {
 		} catch {
 			const automation = cacheKey.split("/")[0];
 			throw new Error(
-				`No fixture for "${cacheKey}". Record it with: EVAL_RECORD=1 ANTHROPIC_API_KEY=<key> pnpm eval --automation ${automation}`,
+				`No fixture for "${cacheKey}" (expected at "${fixturePath}"). Record it with: EVAL_RECORD=1 ANTHROPIC_API_KEY=<key> pnpm eval --automation ${automation}`,
 			);
 		}
 

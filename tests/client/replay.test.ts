@@ -39,6 +39,11 @@ describe("ReplayClient", () => {
 
 	it("throws a loud, actionable error naming the path and record command on a cache miss", async () => {
 		const client = new ReplayClient(fixturesRoot);
+		const expectedFixturePath = path.join(
+			fixturesRoot,
+			"summarize",
+			"missing-case.json",
+		);
 
 		await expect(
 			client.complete({
@@ -49,7 +54,10 @@ describe("ReplayClient", () => {
 				cacheKey: "summarize/missing-case",
 			}),
 		).rejects.toThrow(
-			/No fixture for "summarize\/missing-case".*EVAL_RECORD=1 ANTHROPIC_API_KEY=<key> pnpm eval --automation summarize/s,
+			new RegExp(
+				`No fixture for "summarize/missing-case".*${expectedFixturePath.replace(/[\\/]/g, "[\\\\/]")}.*EVAL_RECORD=1 ANTHROPIC_API_KEY=<key> pnpm eval --automation summarize`,
+				"s",
+			),
 		);
 	});
 

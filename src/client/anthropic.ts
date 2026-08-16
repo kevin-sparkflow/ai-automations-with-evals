@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { resolveFixturePath } from "./cache-key.js";
 import type {
 	CompletionRequest,
 	CompletionResponse,
@@ -76,7 +77,7 @@ export class AnthropicClient implements LlmClient {
 		model: string,
 		json: unknown,
 	): Promise<void> {
-		const fixturePath = path.join(this.fixturesRoot, `${cacheKey}.json`);
+		const fixturePath = resolveFixturePath(this.fixturesRoot, cacheKey);
 		await mkdir(path.dirname(fixturePath), { recursive: true });
 		await writeFile(
 			fixturePath,

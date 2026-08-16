@@ -144,5 +144,37 @@ describe("AnthropicClient", () => {
 				readFile(path.join(fixturesRoot, "demo", "case-4.json"), "utf8"),
 			).rejects.toThrow();
 		});
+
+		it("rejects an invalid cacheKey instead of writing outside fixturesRoot when EVAL_RECORD=1", async () => {
+			process.env.EVAL_RECORD = "1";
+			const create = vi.fn().mockResolvedValue({
+				model: "claude-haiku-4-5",
+				content: [{ type: "text", text: JSON.stringify({ ok: true }) }],
+			});
+			const client = new AnthropicClient(
+				{ messages: { create } },
+				fixturesRoot,
+			);
+			// Escapes fixturesRoot by one level if resolveFixturePath's validation
+			// is ever bypassed — clean up defensively so a regression can't leak a
+			// file into the shared OS temp dir across test runs.
+			const escapePath = path.join(fixturesRoot, "..", "escaped.json");
+
+			try {
+				await expect(
+					client.complete({
+						system: "s",
+						user: "u",
+						schemaName: "Ok",
+						schema: {},
+						cacheKey: "../escaped",
+					}),
+				).rejects.toThrow(/Invalid cacheKey/);
+
+				await expect(readFile(escapePath, "utf8")).rejects.toThrow();
+			} finally {
+				await rm(escapePath, { force: true });
+			}
+		});
 	});
 });
