@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Camila Weiss",
+		"company": null,
+		"service": "fullstack",
+		"urgency": "medium",
+		"language": "es",
+		"summary": "Camila Weiss is inquiring about a fullstack rebuild, with a soft timeline of a few weeks."
+	}
+}

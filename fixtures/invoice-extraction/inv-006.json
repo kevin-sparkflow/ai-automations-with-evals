@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Taller Grafico Mendoza",
+		"date": "2026-05-22",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Impresión de folletos (500 unidades)",
+				"qty": 500,
+				"unit_price": 140,
+				"amount": 70000
+			}
+		],
+		"subtotal": 70000,
+		"tax": 0,
+		"total": 70000
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Vivero y Jardinería Los Alamos",
+		"date": "2026-04-03",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Plantines y sustrato para jardín",
+				"qty": 1,
+				"unit_price": 38000,
+				"amount": 38000
+			}
+		],
+		"subtotal": 38000,
+		"tax": 7980,
+		"total": 45980
+	}
+}

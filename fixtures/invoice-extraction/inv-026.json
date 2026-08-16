@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "TechBridge Outsourcing S.A.",
+		"date": "2026-03-18",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Desarrollo de funcionalidades backend - Sprint 22",
+				"qty": 1,
+				"unit_price": 2800,
+				"amount": 2800
+			},
+			{
+				"description": "Corrección de bugs (QA)",
+				"qty": 10,
+				"unit_price": 45,
+				"amount": 450
+			}
+		],
+		"subtotal": 3250,
+		"tax": 0,
+		"total": 3250
+	}
+}

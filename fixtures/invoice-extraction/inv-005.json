@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Urban Hive Coworking",
+		"date": "2026-02-01",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Dedicated desk - monthly membership",
+				"qty": 1,
+				"unit_price": 95000,
+				"amount": 95000
+			},
+			{
+				"description": "Meeting room (4 hours)",
+				"qty": 2,
+				"unit_price": 12000,
+				"amount": 24000
+			}
+		],
+		"subtotal": 119000,
+		"tax": 24990,
+		"total": 143990
+	}
+}

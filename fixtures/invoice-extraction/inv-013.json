@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Distribuidora Mayorista El Progreso S.R.L.",
+		"date": "2026-07-15",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Mercadería varios (pallet mixto)",
+				"qty": 1,
+				"unit_price": 1250000,
+				"amount": 1250000
+			}
+		],
+		"subtotal": 1250000,
+		"tax": 262500,
+		"total": 1512500
+	}
+}

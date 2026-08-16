@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Estudio Contable Fernández & Asociados",
+		"date": "2026-01-12",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Servicio de asesoría contable mensual",
+				"qty": 1,
+				"unit_price": 85000,
+				"amount": 85000
+			},
+			{
+				"description": "Presentación de IVA",
+				"qty": 1,
+				"unit_price": 25000,
+				"amount": 25000
+			}
+		],
+		"subtotal": 110000,
+		"tax": 23100,
+		"total": 133100
+	}
+}

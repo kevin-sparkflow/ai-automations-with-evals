@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Pinecrest Roofing & Repair",
+		"date": "2026-01-30",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Roof leak repair - emergency callout",
+				"qty": 1,
+				"unit_price": 1200,
+				"amount": 1200
+			},
+			{
+				"description": "Materials (shingles, sealant)",
+				"qty": 1,
+				"unit_price": 180,
+				"amount": 180
+			}
+		],
+		"subtotal": 1380,
+		"tax": 110.4,
+		"total": 1490.4
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Harbor Line Logistics Inc.",
+		"date": "2026-11-12",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Freight forwarding - Container #HL-4471",
+				"qty": 1,
+				"unit_price": 2100,
+				"amount": 2100
+			},
+			{
+				"description": "Customs brokerage fee",
+				"qty": 1,
+				"unit_price": 350,
+				"amount": 350
+			}
+		],
+		"subtotal": 2450,
+		"tax": 147,
+		"total": 2597
+	}
+}

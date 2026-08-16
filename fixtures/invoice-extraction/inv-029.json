@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Andes Cloud Consulting",
+		"date": "2026-06-30",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Consulting mensual - AWS architecture review",
+				"qty": 1,
+				"unit_price": 1500,
+				"amount": 1500
+			}
+		],
+		"subtotal": 1500,
+		"tax": 0,
+		"total": 1500
+	}
+}

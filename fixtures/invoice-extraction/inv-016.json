@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Ferretería Industrial Rivadavia",
+		"date": "2026-09-08",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Tornillos y bulones surtidos",
+				"qty": 1,
+				"unit_price": 45000,
+				"amount": 45000
+			},
+			{
+				"description": "Herramienta manual varias",
+				"qty": 1,
+				"unit_price": 32000,
+				"amount": 32000
+			}
+		],
+		"subtotal": 77000,
+		"tax": 16170,
+		"total": 93170
+	}
+}

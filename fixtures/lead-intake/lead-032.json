@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Agustín Toledo",
+		"company": "Toledo Constructora",
+		"service": "fullstack",
+		"urgency": "medium",
+		"language": "es",
+		"summary": "Agustín Toledo at Toledo Constructora is inquiring about a fullstack rebuild, with a soft timeline of a few weeks."
+	}
+}

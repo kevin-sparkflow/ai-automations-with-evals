@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Renata Quispe",
+		"company": null,
+		"service": "ai_integration",
+		"urgency": "high",
+		"language": "es",
+		"summary": "Renata Quispe is inquiring about an AI integration, with an urgent, time-sensitive need."
+	}
+}

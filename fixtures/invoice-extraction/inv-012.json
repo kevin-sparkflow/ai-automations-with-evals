@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Kessler & Wolff Software GmbH",
+		"date": "2026-09-21",
+		"currency": "EUR",
+		"line_items": [
+			{
+				"description": "Backend refactor (Sprint 14)",
+				"qty": 1,
+				"unit_price": 3600,
+				"amount": 3600
+			},
+			{
+				"description": "Code review sessions",
+				"qty": 6,
+				"unit_price": 90,
+				"amount": 540
+			}
+		],
+		"subtotal": 4140,
+		"tax": 786.6,
+		"total": 4926.6
+	}
+}

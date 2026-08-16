@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Bluewave Marine Supplies",
+		"date": "2026-03-14",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Anchor chain 10mm (20m)",
+				"qty": 1,
+				"unit_price": 340,
+				"amount": 340
+			}
+		],
+		"subtotal": 340,
+		"tax": 22.1,
+		"total": 362.1
+	}
+}

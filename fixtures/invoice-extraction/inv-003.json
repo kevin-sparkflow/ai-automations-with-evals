@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Alden & Rourke Software Consultants",
+		"date": "2026-03-10",
+		"currency": "EUR",
+		"line_items": [
+			{
+				"description": "API integration sprint (2 weeks)",
+				"qty": 1,
+				"unit_price": 4200,
+				"amount": 4200
+			},
+			{
+				"description": "Technical documentation",
+				"qty": 1,
+				"unit_price": 600,
+				"amount": 600
+			}
+		],
+		"subtotal": 4800,
+		"tax": 1104,
+		"total": 5904
+	}
+}

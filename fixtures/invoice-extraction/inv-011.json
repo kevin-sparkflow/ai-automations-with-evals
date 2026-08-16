@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Freelance Photography by Lucía Sosa",
+		"date": "2026-08-02",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Product photography session (half day)",
+				"qty": 1,
+				"unit_price": 450,
+				"amount": 450
+			}
+		],
+		"subtotal": 450,
+		"tax": 0,
+		"total": 450
+	}
+}

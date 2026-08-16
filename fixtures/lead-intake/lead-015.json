@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Alyssa Tran",
+		"company": "Coral Bay Rentals",
+		"service": "ai_integration",
+		"urgency": "medium",
+		"language": "en",
+		"summary": "Alyssa Tran at Coral Bay Rentals is inquiring about an AI integration, with a soft timeline of a few weeks."
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Valentina Ríos",
+		"company": "Clínica Dental Sonrisa Plena",
+		"service": "ai_integration",
+		"urgency": "high",
+		"language": "es",
+		"summary": "Valentina Ríos at Clínica Dental Sonrisa Plena is inquiring about an AI integration, with an urgent, time-sensitive need."
+	}
+}

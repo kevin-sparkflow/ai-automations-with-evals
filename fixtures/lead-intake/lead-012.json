@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Sofía Larrain",
+		"company": null,
+		"service": "fullstack",
+		"urgency": "low",
+		"language": "es",
+		"summary": "Sofía Larrain is inquiring about a fullstack rebuild, with no firm timeline."
+	}
+}

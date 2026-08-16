@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Imprenta Digital Belgrano",
+		"date": "2025-12-01",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Tarjetas de presentación (1000 unidades)",
+				"qty": 1000,
+				"unit_price": 35,
+				"amount": 35000
+			}
+		],
+		"subtotal": 35000,
+		"tax": 7350,
+		"total": 42350
+	}
+}

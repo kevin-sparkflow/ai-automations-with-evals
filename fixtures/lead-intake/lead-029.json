@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Harrison Blake",
+		"company": "Meridian Capital Partners",
+		"service": "fullstack",
+		"urgency": "high",
+		"language": "en",
+		"summary": "Harrison Blake at Meridian Capital Partners is inquiring about a fullstack rebuild, with an urgent, time-sensitive need."
+	}
+}

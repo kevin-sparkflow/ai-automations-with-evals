@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Repuestos Andinos S.A.",
+		"date": "2026-03-28",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Repuestos importados varios",
+				"qty": 1,
+				"unit_price": 980,
+				"amount": 980
+			}
+		],
+		"subtotal": 980,
+		"tax": 0,
+		"total": 980
+	}
+}

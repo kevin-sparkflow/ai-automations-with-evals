@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Soluciones Digitales del Sur S.A.",
+		"date": "2026-04-18",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Desarrollo de módulo de pagos",
+				"qty": 1,
+				"unit_price": 3200,
+				"amount": 3200
+			},
+			{
+				"description": "Pruebas de integración",
+				"qty": 8,
+				"unit_price": 75,
+				"amount": 600
+			}
+		],
+		"subtotal": 3800,
+		"tax": 0,
+		"total": 3800
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Panificadora La Espiga Dorada",
+		"date": "2026-11-12",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Pedido mayorista de pan para evento",
+				"qty": 50,
+				"unit_price": 900,
+				"amount": 45000
+			}
+		],
+		"subtotal": 45000,
+		"tax": 4725,
+		"total": 49725
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "GreenLeaf Landscaping LLC",
+		"date": "2026-06-14",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Lawn care service",
+				"qty": 4,
+				"unit_price": 65,
+				"amount": 260
+			},
+			{
+				"description": "Mulch delivery (10 bags)",
+				"qty": 10,
+				"unit_price": 8,
+				"amount": 80
+			}
+		],
+		"subtotal": 340,
+		"tax": 27.2,
+		"total": 367.2
+	}
+}

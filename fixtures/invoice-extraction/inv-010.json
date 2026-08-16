@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Panadería y Confitería Dulce Trigo",
+		"date": "2026-06-10",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Pedido de facturas para evento corporativo",
+				"qty": 300,
+				"unit_price": 210,
+				"amount": 63000
+			}
+		],
+		"subtotal": 63000,
+		"tax": 6615,
+		"total": 69615
+	}
+}

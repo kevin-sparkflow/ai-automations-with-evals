@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Tobias Wren",
+		"company": null,
+		"service": "fullstack",
+		"urgency": "low",
+		"language": "en",
+		"summary": "Tobias Wren is inquiring about a fullstack rebuild, with no firm timeline."
+	}
+}

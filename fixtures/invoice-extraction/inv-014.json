@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "QuickFix IT Support",
+		"date": "2026-10-05",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "On-site troubleshooting (1.5 hrs)",
+				"qty": 1.5,
+				"unit_price": 80,
+				"amount": 120
+			}
+		],
+		"subtotal": 120,
+		"tax": 9,
+		"total": 131
+	}
+}

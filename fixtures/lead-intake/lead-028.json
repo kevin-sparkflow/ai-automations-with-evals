@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Nadia Chávez",
+		"company": "Chávez Repuestos",
+		"service": "fullstack",
+		"urgency": "medium",
+		"language": "es",
+		"summary": "Nadia Chávez at Chávez Repuestos is inquiring about a fullstack rebuild, with a soft timeline of a few weeks."
+	}
+}

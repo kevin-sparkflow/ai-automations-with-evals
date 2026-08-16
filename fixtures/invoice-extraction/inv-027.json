@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Estudio Creativo Almendra",
+		"date": "2026-04-22",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Logo design - final delivery",
+				"qty": 1,
+				"unit_price": 120000,
+				"amount": 120000
+			},
+			{
+				"description": "Brand guidelines document",
+				"qty": 1,
+				"unit_price": 60000,
+				"amount": 60000
+			}
+		],
+		"subtotal": 180000,
+		"tax": 37800,
+		"total": 217800
+	}
+}

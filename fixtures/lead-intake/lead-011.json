@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Marcus Delgado",
+		"company": null,
+		"service": "automation",
+		"urgency": "medium",
+		"language": "en",
+		"summary": "Marcus Delgado is inquiring about a workflow automation, with a soft timeline of a few weeks."
+	}
+}

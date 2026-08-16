@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Skyline Print & Copy",
+		"date": "2026-09-03",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Business card printing (2 boxes)",
+				"qty": 2,
+				"unit_price": 45,
+				"amount": 90
+			}
+		],
+		"subtotal": 90,
+		"tax": 7.2,
+		"total": 97.2
+	}
+}

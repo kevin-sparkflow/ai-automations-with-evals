@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Summit Ridge Construction Co.",
+		"date": "2026-07-15",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Foundation inspection report",
+				"qty": 1,
+				"unit_price": 600,
+				"amount": 600
+			}
+		],
+		"subtotal": 600,
+		"tax": 42,
+		"total": 642
+	}
+}

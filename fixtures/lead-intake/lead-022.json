@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Federico Salas",
+		"company": "Salas Inmobiliaria",
+		"service": "automation",
+		"urgency": "low",
+		"language": "es",
+		"summary": "Federico Salas at Salas Inmobiliaria is inquiring about a workflow automation, with no firm timeline."
+	}
+}

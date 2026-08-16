@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Talleres Mecánicos Ibérica S.L.",
+		"date": "2025-11-07",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Cambio de aceite y filtros",
+				"qty": 1,
+				"unit_price": 85,
+				"amount": 85
+			},
+			{
+				"description": "Alineación y balanceo",
+				"qty": 1,
+				"unit_price": 45,
+				"amount": 45
+			}
+		],
+		"subtotal": 130,
+		"tax": 27.3,
+		"total": 157.3
+	}
+}

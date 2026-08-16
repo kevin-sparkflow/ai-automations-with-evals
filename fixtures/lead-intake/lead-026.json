@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Patricio Guzmán",
+		"company": "Aseguradora del Plata",
+		"service": "ai_integration",
+		"urgency": "high",
+		"language": "es",
+		"summary": "Patricio Guzmán at Aseguradora del Plata is inquiring about an AI integration, with an urgent, time-sensitive need."
+	}
+}

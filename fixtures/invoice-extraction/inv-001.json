@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Nimbus Cloud Services LLC",
+		"date": "2026-03-03",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Cloud hosting - March 2026",
+				"qty": 1,
+				"unit_price": 450,
+				"amount": 450
+			},
+			{
+				"description": "Support retainer",
+				"qty": 1,
+				"unit_price": 150,
+				"amount": 150
+			}
+		],
+		"subtotal": 600,
+		"tax": 49.5,
+		"total": 649.5
+	}
+}

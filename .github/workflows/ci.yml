@@ -28,3 +28,6 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Replay eval
+        run: pnpm eval --replay

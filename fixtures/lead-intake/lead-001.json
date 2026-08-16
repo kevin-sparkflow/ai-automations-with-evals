@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Jordan Ellery",
+		"company": "Northlake Retail Group",
+		"service": "fullstack",
+		"urgency": "medium",
+		"language": "en",
+		"summary": "Jordan Ellery at Northlake Retail Group is inquiring about a fullstack rebuild, with a soft timeline of a few weeks."
+	}
+}

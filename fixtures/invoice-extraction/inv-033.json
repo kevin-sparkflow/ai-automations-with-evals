@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Coastal Breeze HVAC Services",
+		"date": "2026-10-21",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "AC unit maintenance & filter replacement",
+				"qty": 1,
+				"unit_price": 220,
+				"amount": 220
+			}
+		],
+		"subtotal": 220,
+		"tax": 13.2,
+		"total": 233.2
+	}
+}

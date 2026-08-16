@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Herrería y Metalúrgica San Martín",
+		"date": "2026-03-03",
+		"currency": "ARS",
+		"line_items": [
+			{
+				"description": "Reja de seguridad a medida",
+				"qty": 1,
+				"unit_price": 180000,
+				"amount": 180000
+			},
+			{
+				"description": "Instalación",
+				"qty": 1,
+				"unit_price": 40000,
+				"amount": 40000
+			}
+		],
+		"subtotal": 220000,
+		"tax": 46200,
+		"total": 266200
+	}
+}

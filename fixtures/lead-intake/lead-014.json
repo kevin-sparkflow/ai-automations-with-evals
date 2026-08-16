@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Braulio Nuñez",
+		"company": null,
+		"service": "fullstack",
+		"urgency": "medium",
+		"language": "es",
+		"summary": "Braulio Nuñez is inquiring about a fullstack rebuild, with a soft timeline of a few weeks."
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "RedLine Networking Services",
+		"date": "2026-05-06",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Mantenimiento mensual de servidores (server maintenance)",
+				"qty": 1,
+				"unit_price": 300,
+				"amount": 300
+			},
+			{
+				"description": "Configuración de red (network setup) - oficina nueva",
+				"qty": 1,
+				"unit_price": 500,
+				"amount": 500
+			}
+		],
+		"subtotal": 800,
+		"tax": 66,
+		"total": 866
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"model": "synthetic",
+	"json": {
+		"name": "Daniela Uribe",
+		"company": "Uribe Creative Agency",
+		"service": "fullstack",
+		"urgency": "high",
+		"language": "en",
+		"summary": "Daniela Uribe at Uribe Creative Agency is inquiring about a fullstack rebuild, with an urgent, time-sensitive need."
+	}
+}

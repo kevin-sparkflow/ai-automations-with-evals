@@ -1,0 +1,25 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Bright Peak Marketing Co.",
+		"date": "2026-07-09",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Social media management - July",
+				"qty": 1,
+				"unit_price": 1200,
+				"amount": 1200
+			},
+			{
+				"description": "Ad spend management fee",
+				"qty": 1,
+				"unit_price": 300,
+				"amount": 300
+			}
+		],
+		"subtotal": 1500,
+		"tax": 142.5,
+		"total": 1642.5
+	}
+}

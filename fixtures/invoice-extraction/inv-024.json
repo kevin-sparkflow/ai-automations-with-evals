@@ -1,0 +1,19 @@
+{
+	"model": "synthetic",
+	"json": {
+		"vendor": "Crestwood Veterinary Clinic",
+		"date": "2026-02-09",
+		"currency": "USD",
+		"line_items": [
+			{
+				"description": "Wellness exam & vaccinations",
+				"qty": 1,
+				"unit_price": 165,
+				"amount": 165
+			}
+		],
+		"subtotal": 165,
+		"tax": 0,
+		"total": 165
+	}
+}
