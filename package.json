@@ -4,6 +4,7 @@
 	"description": "AI automations that ship with their own eval suites.",
 	"private": true,
 	"type": "module",
+	"packageManager": "pnpm@11.18.0",
 	"scripts": {
 		"test": "vitest run",
 		"lint": "biome check .",

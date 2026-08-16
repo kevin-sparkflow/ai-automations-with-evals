@@ -81,7 +81,7 @@ export class AnthropicClient implements LlmClient {
 		await mkdir(path.dirname(fixturePath), { recursive: true });
 		await writeFile(
 			fixturePath,
-			`${JSON.stringify({ model, json }, null, 2)}\n`,
+			`${JSON.stringify({ model, json }, null, "\t")}\n`,
 			"utf8",
 		);
 	}

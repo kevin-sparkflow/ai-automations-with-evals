@@ -96,7 +96,7 @@ async function generateInvoiceExtractionFixtures(): Promise<void> {
 
 		await writeFile(
 			path.join(outDir, `${testCase.id}.json`),
-			`${JSON.stringify({ model: "synthetic", json }, null, 2)}\n`,
+			`${JSON.stringify({ model: "synthetic", json }, null, "\t")}\n`,
 			"utf8",
 		);
 	}
@@ -116,7 +116,7 @@ async function generateLeadIntakeFixtures(): Promise<void> {
 
 		await writeFile(
 			path.join(outDir, `${testCase.id}.json`),
-			`${JSON.stringify({ model: "synthetic", json }, null, 2)}\n`,
+			`${JSON.stringify({ model: "synthetic", json }, null, "\t")}\n`,
 			"utf8",
 		);
 	}
