@@ -163,7 +163,7 @@ src/
 datasets/          # cases.jsonl + labeling conventions (34 + 34 cases)
 fixtures/          # synthetic replay fixtures + the deliberate-error table
 scripts/generate-fixtures.ts
-tests/             # 82 tests across 11 files
+tests/             # 87 tests across 12 files
 ```
 
 **Out of scope, deliberately:** a rubric-based judge for `summary`, a UI, persistence, retries/backoff on the live client. This is the harness those attach to, not a finished product.
