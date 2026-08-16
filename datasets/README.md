@@ -91,5 +91,5 @@ Currency coverage across all 34 cases: USD 19, ARS 12, EUR 3.
 | Borderline urgency (genuinely ambiguous low/medium or medium/high) | 7 | lead-028..034 |
 
 Language coverage: `es` 17, `en` 17. Service coverage: `fullstack` 12,
-`automation` 11, `ai_integration` 8, `other` 3. Urgency coverage: `medium` 12,
-`high` 11, `low` 11. `company: null` appears in 13 of the 34 cases.
+`automation` 11, `ai_integration` 8, `other` 3. Urgency coverage: `medium` 13,
+`high` 10, `low` 11. `company: null` appears in 13 of the 34 cases.
