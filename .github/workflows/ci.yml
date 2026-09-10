@@ -33,4 +33,4 @@ jobs:
         run: pnpm test
 
       - name: Replay eval
-        run: pnpm eval --replay
+        run: pnpm eval --replay --min-field-accuracy 0.98

@@ -123,22 +123,48 @@ Each run writes a markdown report per automation to `reports/<automation>-<mode>
 
 CI (`.github/workflows/ci.yml`) runs `pnpm lint` (biome) → `pnpm test` (vitest) → `pnpm eval --replay` on every push. Replay only — CI has no API key and shouldn't need one to stay green.
 
+## Free OpenRouter evaluation
+
+Create a local `.env` file (ignored by Git):
+
+```dotenv
+OPENROUTER_API_KEY=your-local-key
+OPENROUTER_MODEL=nvidia/nemotron-3-super-120b-a12b:free
+OPENROUTER_MAX_REQUESTS=40
+```
+
+Run `pnpm eval:openrouter` from this repository. It loads `.env` and uses a separate free-only client: a fixed `:free` model, zero maximum prompt/completion/request/image prices, no provider fallback, no automatic retries, and at most 50 new requests per invocation (40 by default). Requests are spaced at least 3.2 seconds apart. Availability and account quotas can still stop a run. [OpenRouter provider price limits](https://openrouter.ai/docs/guides/routing/provider-selection#max-price).
+
+Only the public, fictional dataset inputs and automation prompts/schemas are sent. Expected labels stay in the local scorer. Do not replace these cases with private client material without permission to use that provider.
+
+The runner interleaves invoices and leads and saves responses under ignored `.eval-cache/openrouter/`, keyed by full request configuration and case ID, separate from synthetic `fixtures/`. Saved answers, including malformed/truncated output and recorded provider failures, are not silently resampled. Changing the model or prompt produces a separate cache entry.
+
+Reports live in `reports/openrouter/`. The summary records actual model/provider identities, coverage, pending cases, errors and available cost metadata. Missing usage data is counted separately; it is not proof of zero billed cost. Field accuracy excludes unscorable errors; case accuracy includes them. Exit code 2 means incomplete coverage; 1 means complete coverage with execution/output errors; 0 means all cases were scorable, not that every field was correct. This runner does not apply the replay CLI's accuracy threshold.
+
+Set `OPENROUTER_MAX_REQUESTS=0` to regenerate reports without API calls, then restore a positive cap to resume untouched cases. A fresh provider response without an answer stops new requests for investigation. Saved provider failures remain in later reports. Never delete bad answers to improve a reported score.
+
+The first live baseline completed all 68 synthetic cases on 2026-09-10. Provider failures and output truncation are retained as evidence.
+
 ## Accuracy
 
-This repo refuses to publish numbers it didn't measure. Accuracy table pending first live run.
+Use `--min-field-accuracy <0..1>` to fail the CLI when **either automation** falls below a required field accuracy, or scores no fields. Execution/schema errors always fail the run. For example, `pnpm eval --min-field-accuracy 0.95` gates a live evaluation; choose that threshold from the application's requirements, not this example. Without the flag, accuracy is reported without enforcing a threshold.
 
-Once `ANTHROPIC_API_KEY` is set and `pnpm eval` (or `pnpm eval --record`) has run against the real API, this section becomes:
+CI uses `pnpm eval --replay --min-field-accuracy 0.98`, below both deliberate-error fixture baselines. This checks harness regressions only; it makes no claim about model accuracy. Existing exact-count tests also detect changes to the intentional failures.
+
+The first OpenRouter baseline recorded all 68 synthetic cases, resuming after HTTP 429 without resampling failed answers. These are dataset results, not production accuracy claims. Model: `nvidia/nemotron-3-super-120b-a12b:free`, provider: Nvidia. [Reports and failure analysis](evaluations/openrouter-2026-09-10/analysis.md).
+
+The initial prompts and expected labels were kept unchanged. No cases remain pending; provider failures and truncated answers are included in case-level results.
 
 | Automation | Cases | Field accuracy | Case accuracy | Model |
 |---|---|---|---|---|
-| invoice-extraction | 34 | — | — | claude-haiku-4-5 |
-| lead-intake | 34 | — | — | claude-haiku-4-5 |
+| invoice-extraction | 34/34 | 365/366 (99.7%) | 30/34 (88.2%) | Nemotron 3 Super free |
+| lead-intake | 34/34 | 145/160 (90.6%) | 20/34 (58.8%) | Nemotron 3 Super free |
 
-filled in from `reports/invoice-extraction-live.md` and `reports/lead-intake-live.md`.
+Field denominators exclude three invoice and two lead errors. Four responses contained no model answer; one invoice was truncated. The API key usage endpoint reported $0 total and daily usage before the final two zero-cost responses. This small fictional dataset cannot establish production accuracy. The lead summary field remains unscored.
 
-## Failure analysis (template)
+## Failure analysis
 
-Once a live run exists, this section becomes a short write-up per automation, not just the numbers table above:
+The baseline found a malformed invoice date, lead-service taxonomy disagreements, urgency mismatches, a shortened name, and a punctuation-sensitive company mismatch. Mixed-language input also produced a language disagreement. See the [recorded analysis](evaluations/openrouter-2026-09-10/analysis.md). Future iteration should cover:
 
 - **Where accuracy drops.** Cross-reference the live report's per-case failures against `datasets/README.md`'s distribution table (missing fields, ambiguous dates, typos, code-switching, noise, borderline urgency) — which categories the model actually struggles with, not just the aggregate number.
 - **Root cause per failure mode.** For each category with meaningfully lower accuracy: is it a prompt gap (the instructions don't cover the case), a genuinely ambiguous input (two defensible answers), or a labeling error in `expected` (the dataset is hand-authored and can be wrong)?

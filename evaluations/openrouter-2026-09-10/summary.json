@@ -1,0 +1,462 @@
+{
+	"updatedAt": "2026-09-10T22:04:40.077Z",
+	"requestedModel": "nvidia/nemotron-3-super-120b-a12b:free",
+	"observedModels": ["nvidia/nemotron-3-super-120b-a12b:free"],
+	"observedProviders": ["Nvidia"],
+	"newRequests": 2,
+	"cacheHits": 66,
+	"reportedCost": 0,
+	"responsesWithoutCost": 4,
+	"responsesWithoutAnswer": 4,
+	"pausedReason": null,
+	"datasets": [
+		{
+			"automation": "invoice-extraction",
+			"planned": 34,
+			"pending": 0,
+			"fieldStats": [
+				{
+					"path": "currency",
+					"correct": 31,
+					"total": 31
+				},
+				{
+					"path": "date",
+					"correct": 30,
+					"total": 31
+				},
+				{
+					"path": "line_items[].amount",
+					"correct": 45,
+					"total": 45
+				},
+				{
+					"path": "line_items[].description",
+					"correct": 45,
+					"total": 45
+				},
+				{
+					"path": "line_items[].qty",
+					"correct": 45,
+					"total": 45
+				},
+				{
+					"path": "line_items[].unit_price",
+					"correct": 45,
+					"total": 45
+				},
+				{
+					"path": "subtotal",
+					"correct": 31,
+					"total": 31
+				},
+				{
+					"path": "tax",
+					"correct": 31,
+					"total": 31
+				},
+				{
+					"path": "total",
+					"correct": 31,
+					"total": 31
+				},
+				{
+					"path": "vendor",
+					"correct": 31,
+					"total": 31
+				}
+			],
+			"caseStats": [
+				{
+					"id": "inv-001",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-002",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-003",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-004",
+					"passed": false,
+					"failedFields": [],
+					"errorMessage": "Recorded provider response has no model answer (error code: not retained)"
+				},
+				{
+					"id": "inv-005",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-006",
+					"passed": false,
+					"failedFields": [],
+					"errorMessage": "Recorded provider response has no model answer (error code: not retained)"
+				},
+				{
+					"id": "inv-007",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-008",
+					"passed": false,
+					"failedFields": [],
+					"errorMessage": "Recorded model response was incomplete or refused (finish: length)"
+				},
+				{
+					"id": "inv-009",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-010",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-011",
+					"passed": false,
+					"failedFields": ["date"]
+				},
+				{
+					"id": "inv-012",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-013",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-014",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-015",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-016",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-017",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-018",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-019",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-020",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-021",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-022",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-023",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-024",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-025",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-026",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-027",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-028",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-029",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-030",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-031",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-032",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-033",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "inv-034",
+					"passed": true,
+					"failedFields": []
+				}
+			],
+			"casesTotal": 34,
+			"casesErrored": 3,
+			"casesPassed": 30,
+			"fieldsCorrect": 365,
+			"fieldsTotal": 366
+		},
+		{
+			"automation": "lead-intake",
+			"planned": 34,
+			"pending": 0,
+			"fieldStats": [
+				{
+					"path": "company",
+					"correct": 31,
+					"total": 32
+				},
+				{
+					"path": "language",
+					"correct": 31,
+					"total": 32
+				},
+				{
+					"path": "name",
+					"correct": 31,
+					"total": 32
+				},
+				{
+					"path": "service",
+					"correct": 27,
+					"total": 32
+				},
+				{
+					"path": "urgency",
+					"correct": 25,
+					"total": 32
+				}
+			],
+			"caseStats": [
+				{
+					"id": "lead-001",
+					"passed": false,
+					"failedFields": ["urgency"]
+				},
+				{
+					"id": "lead-002",
+					"passed": false,
+					"failedFields": [],
+					"errorMessage": "Recorded provider response has no model answer (error code: not retained)"
+				},
+				{
+					"id": "lead-003",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-004",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-005",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-006",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-007",
+					"passed": false,
+					"failedFields": [],
+					"errorMessage": "Recorded provider response has no model answer (error code: not retained)"
+				},
+				{
+					"id": "lead-008",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-009",
+					"passed": false,
+					"failedFields": ["service"]
+				},
+				{
+					"id": "lead-010",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-011",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-012",
+					"passed": false,
+					"failedFields": ["service"]
+				},
+				{
+					"id": "lead-013",
+					"passed": false,
+					"failedFields": ["name"]
+				},
+				{
+					"id": "lead-014",
+					"passed": false,
+					"failedFields": ["service", "urgency"]
+				},
+				{
+					"id": "lead-015",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-016",
+					"passed": false,
+					"failedFields": ["company"]
+				},
+				{
+					"id": "lead-017",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-018",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-019",
+					"passed": false,
+					"failedFields": ["urgency", "language"]
+				},
+				{
+					"id": "lead-020",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-021",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-022",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-023",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-024",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-025",
+					"passed": false,
+					"failedFields": ["urgency"]
+				},
+				{
+					"id": "lead-026",
+					"passed": false,
+					"failedFields": ["service"]
+				},
+				{
+					"id": "lead-027",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-028",
+					"passed": false,
+					"failedFields": ["service", "urgency"]
+				},
+				{
+					"id": "lead-029",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-030",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-031",
+					"passed": true,
+					"failedFields": []
+				},
+				{
+					"id": "lead-032",
+					"passed": false,
+					"failedFields": ["urgency"]
+				},
+				{
+					"id": "lead-033",
+					"passed": false,
+					"failedFields": ["urgency"]
+				},
+				{
+					"id": "lead-034",
+					"passed": true,
+					"failedFields": []
+				}
+			],
+			"casesTotal": 34,
+			"casesErrored": 2,
+			"casesPassed": 20,
+			"fieldsCorrect": 145,
+			"fieldsTotal": 160
+		}
+	]
+}

@@ -20,6 +20,7 @@ export type Mode = "replay" | "live" | "record";
 export interface CliOptions {
 	mode: Mode;
 	automations: Automation[];
+	minFieldAccuracy?: number;
 }
 
 function isAutomation(value: string): value is Automation {
@@ -35,6 +36,7 @@ function isAutomation(value: string): value is Automation {
 export function parseArgs(argv: string[]): CliOptions {
 	let mode: Mode = "live";
 	let automation: string | undefined;
+	let minFieldAccuracy: number | undefined;
 
 	for (let i = 0; i < argv.length; i++) {
 		const arg = argv[i];
@@ -42,6 +44,19 @@ export function parseArgs(argv: string[]): CliOptions {
 			mode = "replay";
 		} else if (arg === "--record") {
 			mode = "record";
+		} else if (arg === "--min-field-accuracy") {
+			const value = argv[++i];
+			minFieldAccuracy =
+				value === undefined || value.trim() === "" ? Number.NaN : Number(value);
+			if (
+				!Number.isFinite(minFieldAccuracy) ||
+				minFieldAccuracy < 0 ||
+				minFieldAccuracy > 1
+			) {
+				throw new Error(
+					"--min-field-accuracy requires a number between 0 and 1",
+				);
+			}
 		} else if (arg === "--automation") {
 			i++;
 			automation = argv[i];
@@ -50,7 +65,7 @@ export function parseArgs(argv: string[]): CliOptions {
 			}
 		} else {
 			throw new Error(
-				`Unknown argument: "${arg}". Supported flags: --replay, --record, --automation <name>.`,
+				`Unknown argument: "${arg}". Supported flags: --replay, --record, --automation <name>, --min-field-accuracy <0..1>.`,
 			);
 		}
 	}
@@ -64,6 +79,7 @@ export function parseArgs(argv: string[]): CliOptions {
 	return {
 		mode,
 		automations: automation ? [automation] : [...AUTOMATIONS],
+		...(minFieldAccuracy === undefined ? {} : { minFieldAccuracy }),
 	};
 }
 
@@ -190,7 +206,7 @@ function summaryLine(outcome: AutomationRunOutcome): string {
 }
 
 export async function main(argv: string[]): Promise<number> {
-	const { mode, automations } = parseArgs(argv);
+	const { mode, automations, minFieldAccuracy } = parseArgs(argv);
 	const client = buildClient(mode);
 
 	await mkdir("reports", { recursive: true });
@@ -199,6 +215,16 @@ export async function main(argv: string[]): Promise<number> {
 	for (const automation of automations) {
 		const outcome = await runAutomation(client, automation, mode);
 		anyError ||= outcome.casesErrored > 0;
+		if (
+			minFieldAccuracy !== undefined &&
+			(outcome.fieldsTotal === 0 ||
+				outcome.fieldsCorrect / outcome.fieldsTotal < minFieldAccuracy)
+		) {
+			anyError = true;
+			console.error(
+				`${automation}: field accuracy below required threshold ${minFieldAccuracy} (or no fields scored)`,
+			);
+		}
 
 		const reportPath = path.join("reports", `${automation}-${mode}.md`);
 		await writeFile(reportPath, outcome.reportMarkdown, "utf8");
